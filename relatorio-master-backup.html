@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório Master | IntegralAI Saúde</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-main: #00A3A3;
+            --brand-accent: #F27D26;
+            --brand-text: #1a1a1a;
+            --brand-bg: #f8fafc;
+            --white: #ffffff;
+            --gray-100: #f1f5f9;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--brand-bg);
+            color: var(--brand-text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* <!-- Header --> */
+        header {
+            padding: 32px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 24px;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--brand-main);
+        }
+
+        /* <!-- Master Report Upsell Section --> */
+        .master-upsell {
+            margin: 64px 0;
+            background: var(--white);
+            border: 2px solid rgba(0, 163, 163, 0.1);
+            border-radius: 48px;
+            padding: 48px 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 163, 163, 0.05);
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .master-upsell {
+                padding: 80px;
+            }
+        }
+
+        .bg-blur {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 163, 163, 0.05);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .bg-blur-1 { top: -100px; right: -100px; }
+        .bg-blur-2 { bottom: -100px; left: -100px; background: rgba(242, 125, 38, 0.05); }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 163, 163, 0.1);
+            color: var(--brand-accent);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (min-width: 768px) {
+            .title { font-size: 72px; }
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--gray-500);
+            max-width: 700px;
+            margin: 0 auto 64px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* <!-- Benefits Grid --> */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-bottom: 64px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (min-width: 768px) {
+            .benefits-grid { grid-template-columns: repeat(30, 1fr); }
+            .benefit-card { grid-column: span 10; }
+        }
+
+        .benefit-card {
+            background: #fcfcfc;
+            border: 1px solid var(--white);
+            padding: 40px;
+            border-radius: 32px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            border-color: rgba(0, 163, 163, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .benefit-icon {
+            font-size: 40px;
+            margin-bottom: 24px;
+        }
+
+        .benefit-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .benefit-desc {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        /* <!-- Pricing Section --> */
+        .pricing {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .old-price {
+            font-size: 20px;
+            color: var(--gray-400);
+            text-decoration: line-through;
+            margin-bottom: 4px;
+        }
+
+        .new-price {
+            font-size: 80px;
+            font-weight: 900;
+            color: var(--brand-accent);
+            letter-spacing: -4px;
+            line-height: 1;
+        }
+
+        @media (min-width: 768px) {
+            .new-price { font-size: 110px; }
+        }
+
+        .promo-tag {
+            color: var(--brand-main);
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* <!-- CTA Buttons --> */
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            max-width: 500px;
+            margin: 48px auto 32px;
+        }
+
+        @media (min-width: 768px) {
+            .actions { flex-direction: row; }
+        }
+
+        .btn {
+            height: 64px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: none;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--brand-main);
+            color: var(--white);
+            flex: 2;
+            box-shadow: 0 10px 20px rgba(0, 163, 163, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--brand-accent);
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--brand-main);
+            border: 2px solid var(--brand-main);
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 163, 163, 0.05);
+        }
+
+        /* <!-- Coupon Section --> */
+        .coupon-section {
+            width: 100%;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        .coupon-label {
+            font-size: 10px;
+            font-weight: 900;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .coupon-input-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .coupon-input {
+            flex: 1;
+            height: 48px;
+            background: var(--gray-100);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0 16px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .coupon-btn {
+            background: #1a1a1a;
+            color: var(--white);
+            border: none;
+            padding: 0 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .security-info {
+            margin-top: 32px;
+            font-size: 10px;
+            color: var(--gray-400);
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        footer {
+            padding: 64px 0;
+            text-align: center;
+            color: var(--gray-400);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                IntegralAI <span>Saúde</span>
+            </div>
+        </header>
+
+        <!-- Pricing Section / Relatório Master -->
+        <section class="master-upsell">
+            <div class="bg-blur bg-blur-1"></div>
+            <div class="bg-blur bg-blur-2"></div>
+
+            <div class="badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                Relatório Master
+            </div>
+
+            <h1 class="title">Assume o comando da tua biologia.</h1>
+            <p class="subtitle">
+                Dados brutos não servem de nada sem inteligência. O <strong>Relatório Master</strong> é o teu manual de biohacking para otimizar energia, foco e longevidade.
+            </p>
+
+            <!-- Benefits Grid -->
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🫀</div>
+                    <h4 class="benefit-title">Raio-X Sistémico</h4>
+                    <p class="benefit-desc">Percebe como o teu metabolismo, hormonas e imunidade comunicam entre si.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🥗</div>
+                    <h4 class="benefit-title">Protocolo de Biohacking</h4>
+                    <p class="benefit-desc">Ajustes finos em nutrição e suplementação desenhados para o teu perfil único.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">❓</div>
+                    <h4 class="benefit-title">Vantagem na Consulta</h4>
+                    <p class="benefit-desc">Chega ao teu médico com dados estruturados e as perguntas de alto nível que ele precisa.</p>
+                </div>
+            </div>
+
+            <!-- Pricing -->
+            <div class="pricing">
+                <div>
+                    <div class="old-price">29,90 €</div>
+                    <div class="new-price">9,90 €</div>
+                    <div class="promo-tag">OFERTA DE LANÇAMENTO • APENAS ESTA SEMANA</div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="alert('A redirecionar para o pagamento...')">
+                        Quero o meu Relatório Master
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                    <button class="btn btn-secondary" onclick="alert('A redirecionar para subscrição...')">
+                        Assinar Plano SaaS
+                    </button>
+                </div>
+
+                <!-- Coupon -->
+                <div class="coupon-section">
+                    <p class="coupon-label">Tens um código VIP ou de cortesia?</p>
+                    <div class="coupon-input-group">
+                        <input type="text" class="coupon-input" placeholder="Ex: MASTER10">
+                        <button class="coupon-btn">Aplicar</button>
+                    </div>
+                </div>
+
+                <div class="security-info">
+                    <span>🛡️ Pagamento seguro</span>
+                    <span>⚡ Acesso imediato</span>
+                    <span>📅 Sem assinatura</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 IntegralAI Saúde • Todos os direitos reservados
+        </footer>
+    </div>
+
+    <script>
+        // Interatividade simples para demonstração
+        document.querySelector('.coupon-btn').addEventListener('click', function() {
+            const val = document.querySelector('.coupon-input').value;
+            if(val.toUpperCase() === 'MASTER10') {
+                alert('Código aplicado com sucesso! Desconto de 10% extra.');
+            } else if(val === '') {
+                alert('Por favor, insere um código.');
+            } else {
+                alert('Código inválido.');
+            }
+        });
+    </script>
+</body>
+</html>
